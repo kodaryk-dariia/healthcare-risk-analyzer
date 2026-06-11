@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}About — HealthRisk Analyzer{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="section-label">Background</div>
+  <h1 class="page-title">About This Project</h1>
+  <p class="page-sub">A Master's thesis research project applying probabilistic risk management to Internet of Medical Things (IoMT) cybersecurity.</p>
+</section>
+
+<div class="about-layout">
+
+  <div class="about-main">
+
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🎓</span><h2>Research Context</h2></div>
+      <p>This tool implements a <strong>Monte Carlo simulation framework</strong> for quantitative risk management in healthcare IoMT systems. The research focuses on a mobile health application communicating with BLE-connected medical devices (sensors and actuators) and a backend server.</p>
+      <p>The threat model covers <strong>31 STRIDE-based threats</strong> across the full data-flow architecture: mobile app, BLE communication channels, sensor and actuator devices, and server-side components.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-icon">📐</span><h2>Mathematical Model</h2></div>
+
+      <h3 class="about-h3">Residual Risk Calculation</h3>
+      <p>For each threat i, the residual risk under a selected control subset S is:</p>
+      <div class="formula-block">R<sub>res,i</sub>(S) = L<sub>i</sub> × H<sub>i</sub> × ∏<sub>j∈S∩M(i)</sub>(1 − E<sub>j</sub>)</div>
+      <p>where M(i) is the set of controls mapped to threat i.</p>
+
+      <h3 class="about-h3">Probability Distributions</h3>
+      <ul class="about-list">
+        <li><strong>Harm H<sub>i</sub> ~ Beta(α, β)</strong> — bounded [0,1], parameterised from expert-elicited mean and variance of patient safety impact.</li>
+        <li><strong>Effectiveness E<sub>j</sub> ~ Beta(α, β)</strong> — bounded [0,1], derived from security literature estimates.</li>
+        <li><strong>Cost C<sub>j</sub> ~ LogNormal(μ, σ)</strong> — right-skewed, derived from min/max cost estimates with σ calibrated to the 95th percentile.</li>
+      </ul>
+
+      <h3 class="about-h3">Risk Score Index (RSI)</h3>
+      <p>Each threat's residual risk is classified into five levels relative to the threshold, then weighted:</p>
+      <div class="formula-block">RSI = 0.1·n<sub>low</sub> + 0.3·n<sub>low-med</sub> + 0.5·n<sub>med</sub> + 0.7·n<sub>med-high</sub> + 0.9·n<sub>high</sub></div>
+      <p>The control subset with the minimum RSI is the recommended optimal set.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🔬</span><h2>Threat Model: IoMT Architecture</h2></div>
+      <p>The system architecture follows a typical continuous glucose monitoring / insulin pump scenario with these components:</p>
+      <div class="arch-grid">
+        <div class="arch-node">
+          <div class="arch-node-title">BLE Sensor</div>
+          <div class="arch-node-threats">Spoofing · Tampering · Disclosure · DoS</div>
+        </div>
+        <div class="arch-arrow">⟷</div>
+        <div class="arch-node arch-node-main">
+          <div class="arch-node-title">Mobile App</div>
+          <div class="arch-node-threats">All 6 STRIDE categories</div>
+        </div>
+        <div class="arch-arrow">⟷</div>
+        <div class="arch-node">
+          <div class="arch-node-title">Server</div>
+          <div class="arch-node-threats">Spoofing · Repudiation · Tampering · Disclosure · DoS</div>
+        </div>
+      </div>
+      <div class="arch-grid" style="margin-top:1rem">
+        <div class="arch-node">
+          <div class="arch-node-title">BLE Actuator</div>
+          <div class="arch-node-threats">Spoofing · Tampering · Disclosure · DoS</div>
+        </div>
+      </div>
+      <p style="margin-top:1rem">Likelihood values are evidence-based, drawn from peer-reviewed studies including FemTech BLE security research, Ponemon Institute medical device security surveys, and BLE protocol vulnerability analyses.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-icon">📚</span><h2>Key References</h2></div>
+      <ul class="ref-list">
+        <li>Shrestha, M. et al. (2024). <em>Security and Privacy in FemTech BLE Devices.</em> International Journal of Information Security.</li>
+        <li>Ponemon Institute (2021). <em>Medical Device Security: An Industry Under Attack.</em></li>
+        <li>Gullberg et al. (2022). <em>Denial-of-Service Attacks on BLE Devices.</em> Sensors, 22(3), 988.</li>
+        <li>OWASP Mobile Application Security Testing Guide (MASTG).</li>
+        <li>IEC 62443 — Industrial Cybersecurity Standards.</li>
+        <li>ISO/IEC 27005 — Information Security Risk Management.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <aside class="about-sidebar">
+    <div class="card sidebar-card">
+      <div class="card-head"><span class="card-icon">👤</span><h2>Researcher</h2></div>
+      <p>Master's student in Cybersecurity.</p>
+      <p>This project was developed as a Master's diploma thesis applying quantitative risk analysis methods to the growing field of medical device cybersecurity.</p>
+    </div>
+
+    <div class="card sidebar-card">
+      <div class="card-head"><span class="card-icon">🛠</span><h2>Tech Stack</h2></div>
+      <ul class="tech-list">
+        <li><span class="tech-tag">Python</span> Core simulation engine</li>
+        <li><span class="tech-tag">Flask</span> Web framework</li>
+        <li><span class="tech-tag">SciPy</span> Beta &amp; normal distributions</li>
+        <li><span class="tech-tag">NumPy</span> Numerical computation</li>
+        <li><span class="tech-tag">Chart.js</span> Interactive visualisations</li>
+        <li><span class="tech-tag">HTML/CSS/JS</span> Frontend — no framework lock-in</li>
+      </ul>
+    </div>
+
+    <div class="card sidebar-card">
+      <div class="card-head"><span class="card-icon">⚡</span><h2>Quick Start</h2></div>
+      <ol class="quick-list">
+        <li>Go to <a href="/data-entry">Run Simulation</a></li>
+        <li>Click <strong>Load Example Data</strong></li>
+        <li>Click <strong>Run Simulation</strong></li>
+        <li>Explore the ranked results</li>
+        <li>Export CSV for your report</li>
+      </ol>
+    </div>
+  </aside>
+
+</div>
+
+{% endblock %}

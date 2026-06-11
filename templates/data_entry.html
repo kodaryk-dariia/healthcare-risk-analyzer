@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Run Simulation — HealthRisk Analyzer{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="section-label">Monte Carlo Engine</div>
+  <h1 class="page-title">Run Risk Simulation</h1>
+  <p class="page-sub">Enter your threats, security controls, and threat-to-control mappings below. The simulation evaluates every possible control subset and ranks them by the Risk Score Index (RSI).</p>
+</section>
+
+<div class="sim-layout">
+
+  <!-- LEFT: FORM -->
+  <div class="sim-form-col">
+
+    <!-- THRESHOLD -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">⚙</span>
+        <h2>Simulation Settings</h2>
+      </div>
+      <label class="field-label">Risk Threshold
+        <span class="field-hint">Maximum acceptable residual risk per threat (0–1). Lower = stricter.</span>
+      </label>
+      <input type="number" id="threshold" class="field-input" value="0.07" min="0.001" max="1" step="0.001" />
+    </div>
+
+    <!-- THREATS -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">⚠</span>
+        <h2>Threats</h2>
+        <button class="btn-add" onclick="addThreat()">+ Add Threat</button>
+      </div>
+      <p class="card-note">Likelihood ∈ (0,1) · Harm Mean ∈ (0,1) · Harm Variance > 0 (small, e.g. 0.01)</p>
+      <div id="threats-container">
+        <!-- rows injected by JS -->
+      </div>
+    </div>
+
+    <!-- MITIGATIONS -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🛡</span>
+        <h2>Security Controls</h2>
+        <button class="btn-add" onclick="addMitigation()">+ Add Control</button>
+      </div>
+      <p class="card-note">Cost Min/Max in $ · Effectiveness Mean ∈ (0,1) · Variance > 0</p>
+      <div id="mitigations-container">
+        <!-- rows injected by JS -->
+      </div>
+    </div>
+
+    <!-- MAPPING -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🔗</span>
+        <h2>Threat → Control Mapping</h2>
+        <button class="btn-add" onclick="addMapping()">+ Add Link</button>
+      </div>
+      <p class="card-note">Link each threat ID to the controls that mitigate it. One row per link.</p>
+      <div id="mapping-container">
+        <!-- rows injected by JS -->
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="sim-actions">
+      <button class="btn btn-primary btn-large" id="run-btn" onclick="runSimulation()">
+        <span id="run-label">▶ Run Simulation</span>
+      </button>
+      <button class="btn btn-ghost" onclick="loadExample()">Load Example Data</button>
+    </div>
+
+  </div><!-- /sim-form-col -->
+
+  <!-- RIGHT: RESULTS -->
+  <div class="sim-results-col" id="results-panel" style="display:none">
+
+    <div class="results-header">
+      <h2>Results</h2>
+      <button class="btn btn-ghost btn-sm" id="export-btn" onclick="exportCSV()">↓ Export CSV</button>
+    </div>
+
+    <div id="results-summary" class="results-summary"></div>
+
+    <div class="results-tabs">
+      <button class="tab-btn active" onclick="showTab('table')">Ranking Table</button>
+      <button class="tab-btn" onclick="showTab('chart')">Cost vs Risk</button>
+      <button class="tab-btn" onclick="showTab('breakdown')">Top 5 Detail</button>
+    </div>
+
+    <div id="tab-table" class="tab-pane">
+      <div class="table-wrap">
+        <table class="results-table" id="results-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Controls</th>
+              <th>Cost ($)</th>
+              <th>Total Risk</th>
+              <th>RSI</th>
+              <th>Risk Levels</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-chart" class="tab-pane" style="display:none">
+      <canvas id="scatter-chart" height="340"></canvas>
+    </div>
+
+    <div id="tab-breakdown" class="tab-pane" style="display:none">
+      <div id="top5-breakdown"></div>
+    </div>
+
+  </div><!-- /sim-results-col -->
+
+</div><!-- /sim-layout -->
+
+<!-- ERROR TOAST -->
+<div id="toast" class="toast" style="display:none"></div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/simulation.js') }}"></script>
+{% endblock %}

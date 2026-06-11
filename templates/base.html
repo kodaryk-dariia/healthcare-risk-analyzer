@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}HealthRisk Analyzer{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">
+    <span class="logo-cross">✚</span>
+    <span>HealthRisk<span class="logo-accent">Analyzer</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/" class="{% if request.endpoint == 'index' %}active{% endif %}">Overview</a></li>
+    <li><a href="/data-entry" class="{% if request.endpoint == 'data_entry' %}active{% endif %}">Run Simulation</a></li>
+    <li><a href="/about" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="menu">&#9776;</button>
+</nav>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Healthcare IoMT Risk Management · Monte Carlo Simulation</span>
+    <span class="footer-tag">Master's Research Project</span>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

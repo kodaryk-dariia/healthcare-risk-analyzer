@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}HealthRisk Analyzer — IoMT Security Risk Management{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Monte Carlo · STRIDE · Beta &amp; Log-Normal Distributions</div>
+  <h1 class="hero-title">
+    Quantify the Risk.<br>
+    <span class="hero-accent">Optimize the Controls.</span>
+  </h1>
+  <p class="hero-sub">
+    A probabilistic risk management tool for Internet of Medical Things (IoMT) systems.
+    Model threats, evaluate mitigations, and find the optimal security control set
+    under your risk threshold.
+  </p>
+  <div class="hero-actions">
+    <a href="/data-entry" class="btn btn-primary">Run Simulation →</a>
+    <a href="/about" class="btn btn-ghost">How it works</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-n">31</span><span class="stat-l">STRIDE Threats</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-n">14</span><span class="stat-l">Security Controls</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-n">16,383</span><span class="stat-l">Mitigation Subsets</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-n">RSI</span><span class="stat-l">Risk Score Index</span></div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="section">
+  <div class="section-label">Methodology</div>
+  <h2 class="section-title">Four-step pipeline</h2>
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="pipe-num">01</div>
+      <h3>Define Threats</h3>
+      <p>Enter STRIDE-based threats with likelihood values and Beta-distribution parameters for patient harm.</p>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-num">02</div>
+      <h3>Define Controls</h3>
+      <p>Specify security mitigations with cost ranges (log-normal) and effectiveness distributions (Beta).</p>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-num">03</div>
+      <h3>Monte Carlo</h3>
+      <p>Every possible control subset is evaluated. Sampled values propagate through the risk formula.</p>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-num">04</div>
+      <h3>Optimal Set</h3>
+      <p>Results are ranked by RSI. The lowest-RSI subset within your threshold is the recommended choice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RISK MODEL -->
+<section class="section section-dark">
+  <div class="section-label">Risk Formula</div>
+  <h2 class="section-title">The math behind the model</h2>
+  <div class="formula-grid">
+    <div class="formula-card">
+      <div class="formula-title">Residual Risk per Threat</div>
+      <div class="formula-eq">R<sub>res</sub> = L<sub>i</sub> × H<sub>i</sub> × ∏(1 − E<sub>j</sub>)</div>
+      <p>Where L is likelihood, H is sampled patient harm, and E<sub>j</sub> is the effectiveness of each active control.</p>
+    </div>
+    <div class="formula-card">
+      <div class="formula-title">Risk Score Index (RSI)</div>
+      <div class="formula-eq">RSI = Σ λ<sub>k</sub> · n<sub>k</sub></div>
+      <p>λ weights: low=0.1 · low-med=0.3 · med=0.5 · med-high=0.7 · high=0.9. Lower RSI = better control set.</p>
+    </div>
+    <div class="formula-card">
+      <div class="formula-title">Harm Distribution</div>
+      <div class="formula-eq">H<sub>i</sub> ~ Beta(α, β)</div>
+      <p>Parameters derived from expert-elicited mean and variance. Bounded in [0,1] — representing patient safety impact.</p>
+    </div>
+    <div class="formula-card">
+      <div class="formula-title">Control Cost</div>
+      <div class="formula-eq">C<sub>j</sub> ~ LogNormal(μ, σ)</div>
+      <p>Derived from min/max cost estimates. σ calibrated to 95th percentile. Reflects real implementation cost uncertainty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THREATS OVERVIEW -->
+<section class="section">
+  <div class="section-label">Scope</div>
+  <h2 class="section-title">IoMT system attack surface</h2>
+  <div class="stride-grid">
+    <div class="stride-item">
+      <span class="stride-badge badge-s">S</span>
+      <div>
+        <div class="stride-name">Spoofing</div>
+        <div class="stride-desc">Fake sensors, actuators, apps, or servers impersonating legitimate components</div>
+      </div>
+    </div>
+    <div class="stride-item">
+      <span class="stride-badge badge-t">T</span>
+      <div>
+        <div class="stride-name">Tampering</div>
+        <div class="stride-desc">Unauthorized modification of BLE data, app binaries, or server responses</div>
+      </div>
+    </div>
+    <div class="stride-item">
+      <span class="stride-badge badge-r">R</span>
+      <div>
+        <div class="stride-name">Repudiation</div>
+        <div class="stride-desc">Devices or apps denying performed therapeutic actions, hindering audit trails</div>
+      </div>
+    </div>
+    <div class="stride-item">
+      <span class="stride-badge badge-i">I</span>
+      <div>
+        <div class="stride-name">Info Disclosure</div>
+        <div class="stride-desc">Interception of BLE/TLS traffic exposing patient therapy data</div>
+      </div>
+    </div>
+    <div class="stride-item">
+      <span class="stride-badge badge-d">D</span>
+      <div>
+        <div class="stride-name">Denial of Service</div>
+        <div class="stride-desc">BLE jamming, Wi-Fi blocking, ransomware preventing app functionality</div>
+      </div>
+    </div>
+    <div class="stride-item">
+      <span class="stride-badge badge-e">E</span>
+      <div>
+        <div class="stride-name">Elevation</div>
+        <div class="stride-desc">Single user-role architecture — privilege escalation not applicable</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-center">
+    <a href="/data-entry" class="btn btn-primary">Enter your data and run →</a>
+  </div>
+</section>
+
+{% endblock %}
